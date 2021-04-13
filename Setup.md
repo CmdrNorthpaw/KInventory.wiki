@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    modImplementation("net.fabricmc:fabric-language-kotli\n:1.5.0+kotli\n.1.4.31)"
+    modImplementation("net.fabricmc:fabric-language-kotlin:1.5.0+kotlin.1.4.31)"
 }
 ```
 
@@ -29,12 +29,12 @@ You don't need to add Kotlinx.serialization (unless you plan on using a format o
 ```gradle
 // Groovy DSL:
 plugins {
-    id 'org.jetbrains.kotli\n.plugin.serialization' version '1.4.32'
+    id 'org.jetbrains.kotlin.plugin.serialization' version '1.4.32'
 }
 
 // Kotlin DSL
 plugins {
-    kotli\n("plugin.serialization")
+    kotlin("plugin.serialization")
 }
 ```
 
