@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    modImplementation("net.fabricmc:fabric-language-kotlin:1.5.0+kotlin.1.4.31)"
+    modImplementation("net.fabricmc:fabric-language-kotlin:1.5.0+kotlin.1.4.31")
 }
 ```
 
