@@ -61,7 +61,7 @@ Now that you have a companion for your serializable inventory, it's time for the
 
 ### SurrogateInventorySerializer
 
-KInventory's automatic serializer creation works on the principle of surrogate serialization. [Kotlin's wiki page](https://github.com/Kotlin/kotlinx.serialization/blob/master/docs/serializers.md#composite-serializer-via-surrogate) explains it a lot better than I can, but in essence a surrogate serializer is one where a class is converted into its serializable form automatically by its serializer, rather than by the user. It then serializes it using the serializer automatically created by the `@Serializable` annotation on the serializable version of the class.
+KInventory's automatic serializer creation works on the principle of surrogate serialization. [Kotlin's wiki page](https://github.com/Kotlin/kotlinx.serialization/blob/master/docs/serializers.md#composite-serializer-via-surrogate) explains it a lot better than I can, but in essence a surrogate serializer is one where a class is converted into its serializable form automatically by its serializer, rather than by the user. It then serializes it using the serializer which is automatically created by the `@Serializable` annotation on the serializable version of the class.
 
 To make your own serializer, you should get an instance of `SurrogateInventorySerializer` that relates to your `SerializableInventory`. To do this, you should create an object that extends the class (you shouldn't use a class because the required extension function won't work if it isn't on an object):
 
