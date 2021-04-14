@@ -14,7 +14,7 @@ Instead, you can shorten it to:
 
 val inventory = SimpleInventory(/*...*/)
 
-val json = Json.encodeToString(inventory.serializer(), inventory)
+val json = Json.encodeToString(SimpleInventorySerializer, inventory)
 ```
 
-If you want to learn how to make your own serializers, that's covered in [Making your own SerializableInventory](https://github.com/CmdrNorthpaw/KInventory/wiki/Making_your_own_SerializableInventory)
+If you want to learn how to make your own serializers, that's covered in [Making your own SerializableInventory](https://github.com/CmdrNorthpaw/KInventory/wiki/Making-Your-Own_SerializableInventory#making-the-serializer)
