@@ -3,9 +3,9 @@ Welcome to the wiki **KInventory**. KInventory is a small Fabric library that al
 
 ### Table of Contents:
 
-* [Setup](https://github.com/CmdrNorthpaw/KInventory/wiki/
-* [Serializable Components](https://github.com/CmdrNorthpaw/KInventory/wiki/Serializable-Components
-* [Default Implementations]((https://github.com/CmdrNorthpaw/KInventory/wiki/Default-Implementations)
+* [Setup](https://github.com/CmdrNorthpaw/KInventory/wiki/)
+* [Serializable Components](https://github.com/CmdrNorthpaw/KInventory/wiki/Serializable-Components)
+* [Default Implementations](https://github.com/CmdrNorthpaw/KInventory/wiki/Default-Implementations)
 * [Serializers](https://github.com/CmdrNorthpaw/KInventory/wiki/Serializers)
 * [Making Your Own SerializableInventory](https://github.com/CmdrNorthpaw/KInventory/wiki/Making-Your-Own-SerializableInventory)
     * [Making the inventory](https://github.com/CmdrNorthpaw/KInventory/wiki/Making-Your-Own-SerializableInventory#making-the-inventory)
