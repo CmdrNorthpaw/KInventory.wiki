@@ -86,16 +86,4 @@ object FurnaceInventorySerializer : SurrogateInventorySerializer<FurnaceInventor
   SerializableFurnaceInventory.serializer(), SerializableFurnaceInventory.Companion
 )
 ```
-
-Finally, you'll need to create an extension function on `I` to get the serializer. This wouldn't be strictly necessary, but I'm requiring it for consistency's state, so that users can treat custom surrogate serializers exactly as they would a class annotated with `@Serializable`. Implementation is very easy because all you have to do is return the object:
-
-```kotlin
-object FurnaceInventorySerializer : SurrogateInventorySerializer<FurnaceInventory, SerializableFurnaceInventory>(
-  SerializableFurnaceInventory.serializer(), SerializableFurnaceInventory.Companion
-) {
-  fun FurnaceInventory.serializer() = this@FurnaceInventoryserializer
-}
-```
-
-And there we have it! One custom serializable inventory complete with a surrogate serializer. Well done.
-```
+And there we have it! One custom serializable inventory complete with a surrogate serializer. Well done. Now go forth and serialize! (or read the page about common errors).
