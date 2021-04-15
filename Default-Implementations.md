@@ -14,6 +14,19 @@ However, the recommended way of creating this class is using the extension funct
 val simpleInventory = SimpleInventory(/*...*/).serializable()
 ```
 
+## SerializableDoubleInventory
+
+This is a serializable version of `DoubleInventory`. While it can be automatically converted to a `DoubleInventory` (like every other `SerializableInventory`), it's unique among the default implementations in that you can't automatically get a `SerializableDoubleInventory` from a `DoubleInventory`. This is because `DoubleInventory` doesn't provide typing information about what inventories it contains beyond the fact that they implement Inventory, so aside from trial and error there's no way to reliably find the `SerializableInventory` version of the inventories in it. To create a `SerializableDoubleInventory`, you should instead create the two serializable inventories separately, then use the constructor to make a double inventory.
+
+```kotlin
+val firstInventory = SimpleInventory(/*...*/).serializable()
+val secondInventory = SimpleInventory(/*...*/).serializable()
+
+val doubleInventory = SerializableDoubleInventory(firstInventory, secondInventory)
+```
+
+It's worth noting that in a double inventory, the items property is a combination of all the items in both inventories.
+
 ## SerializablePlayerInventory
 
 `SerializablePlayerInventory` represents a `PlayerEntity`'s inventory. Aside from the regular list of items (which on the player includes the hotbar and the main inventory but not the armour or the off-hand), the class contains a list of the armour the player is wearing, the stack in the off-hand (if any) and the UUID of the owner. 
