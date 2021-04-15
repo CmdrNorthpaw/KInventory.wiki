@@ -4,11 +4,11 @@ To get started, you'll need to add KInventory's Gradle repository, and implement
 
 ```gradle 
 repositories {
-    maven { url = "https://maven.pkg.github.com/CmdrNorthpaw/KInventory" }
+    maven { url = "https://jitpack.io" }
 }
 
 dependencies {
-  modImplementation 'uk.cmdrnorthpaw:kinventory:0.1.0-BETA' // Current version
+  modImplementation 'com.github.cmdrnorthpaw:kinventory:0.1.0-BETA' // Current version
 }
 ```
 
