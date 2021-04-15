@@ -42,7 +42,6 @@ Finally, add Kinventory to `fabric.mod.json`:
 
 ```json
 {
-    /*...*/
     "depends": {
         "kinventory": ">=0.1.0-BETA"
     }
