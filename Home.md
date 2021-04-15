@@ -1,4 +1,4 @@
-Welcome to the **KInventory** wiki. KInventory is a small Fabric library that allows you to easily serialize inventories using the Kotlinx.serialization library for Kotlin. It provides tools to create your own serializable inventories, as well as a few default implementations to help you get started. For more, please check the guides in the table of contents.
+Welcome to the **KInventory wiki**. KInventory is a small Fabric library that allows you to easily serialize inventories using the Kotlinx.serialization library for Kotlin. It provides tools to create your own serializable inventories, as well as a few default implementations to help you get started. For more, please check the guides in the table of contents.
 
 
 ### Table of Contents:
