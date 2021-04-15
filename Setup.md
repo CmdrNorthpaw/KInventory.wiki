@@ -34,7 +34,7 @@ plugins {
 
 // Kotlin DSL
 plugins {
-    kotlin("plugin.serialization")
+    kotlin("plugin.serialization") version "1.14.32"
 }
 ```
 
