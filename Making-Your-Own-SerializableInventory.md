@@ -27,7 +27,20 @@ class SerializableFurnaceInventory (
 ```
 Here, we have serializable versions of the `input`, `output`, and `fuel` parameters from `FurnaceInventory`. We're also extending `SerializableInventory` and giving it `FurnaceInventory` for the type parameter (remember, `T` is the non-serializable version of the inventory that the serializable version needs to be able to convert to). We then concatenate `input`, `output` and `fuel` into a list before passing it to SerializableInventory`'s constructor.
 
-If you remember from the page about how KInventory is structured (go read that if you haven't already), every `SerializableInventory` needs to implement the abstract function `toInventory()`, which will convert the `SerializableInventory` to `T`. Let's implement that function now.
+To make the mod compile, we also need to make sure that the type argument is serializable. However, when working with inventories, you generally don't need to serialize the type argument itself, you just need to build an object of that type from serializable data, and Kotlinx.serialization doesn't recognise this yet (though there is [an open issue](https://github.com/Kotlin/kotlinx.serialization/issues/607) on the subject on the GitHub), so as a workaround I've created a dummy serializer called `NotSerializable`. To the compiler, `NotSerializable` looks like it should work as a serializer, but if you actually try to use it it will throw an error.
+
+Annotate the type variable like so:
+
+```kotlin
+@Serializable
+class SerializableFurnaceInventory (
+  val input: SerializableItemStack,
+  val output: SeriailizableItemStack,
+  val fuel: SerializableItemStack
+) : SerializableInventory<@kotlinx.serialization.Serializable(NotSerializable::class) FurnaceInventory>(listOf(input, output, fuel))
+```
+
+Now, if you remember from the page about how KInventory is structured (go read that if you haven't already), every `SerializableInventory` needs to implement the abstract function `toInventory()`, which will convert the `SerializableInventory` to `T`. Let's implement that function now.
 
 ```kotlin
 override fun toInventory() {
@@ -86,4 +99,17 @@ object FurnaceInventorySerializer : SurrogateInventorySerializer<FurnaceInventor
   SerializableFurnaceInventory.serializer(), SerializableFurnaceInventory.Companion
 )
 ```
+
+### Type variable serializing
+Now that you have a custom serializer for the inventory type you're serializing, you may as well annotate it's type argument in `SerializableInventory` with your new serializer, just in case someone actually tries to serialize it:
+
+```kotlin
+@Serializable
+class SerializableFurnaceInventory (
+  val input: SerializableItemStack,
+  val output: SeriailizableItemStack,
+  val fuel: SerializableItemStack
+) : SerializableInventory<@kotlinx.serialization.Serializable(FurnaceInventorySerializer::class) FurnaceInventory>(listOf(input, output, fuel))
+```
+
 And there we have it! One custom serializable inventory complete with a surrogate serializer. Well done. Now go forth and serialize! (or read the page about common errors).
