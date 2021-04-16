@@ -59,5 +59,8 @@ dependencies {
   modImplementation("net.fabricmc:fabric-language-kotlin:1.5.0+kotlin.1.4.31")
 }
 ```
+You can also remove the dependency on `KInventory` from your mod file, since technically KInventory is now a part of your mod.
+
 There is [an open issue](https://github.com/FabricMC/fabric-loom/issues/365) on Loom's tracker, but until they fix that there's nothing I can do.
-Wonderful! Onward to your first serializable inventory!
+
+Wonderful! Now, let's learn about how KInventory works under the hood.
