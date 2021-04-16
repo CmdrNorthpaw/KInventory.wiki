@@ -62,5 +62,3 @@ dependencies {
 You can also remove the dependency on `KInventory` from your mod file, since technically KInventory is now a part of your mod.
 
 There is [an open issue](https://github.com/FabricMC/fabric-loom/issues/365) on Loom's tracker, but until they fix that there's nothing I can do.
-
-Wonderful! Now, let's learn about how KInventory works under the hood.
