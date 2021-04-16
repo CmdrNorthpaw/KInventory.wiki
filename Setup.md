@@ -48,4 +48,16 @@ Finally, add Kinventory to `fabric.mod.json`:
 }
 ```
 
+## Incompatibility with Loom
+There is an unfortunate incompatibility between Loom and Kotlinx.serialization. Loom's remapping system has a bug which changes class signatures of serializable components, so that they won't compile if you add them via Gradle. To get around this, you need to add the library manually. Head over to (Releases)[https://github.com/CmdrNorthpaw/KInventory/releases], download `code.zip` from the binaries and extract it to `src/main/kotlin` in your mod dev folder. Then, add the Gradle dependencies: 
+
+```gradle
+dependencies {
+  // Only needed if you do not already depend on the Fabric API
+  modImplementation(include("net.fabricmc.fabric-api:fabric-events-lifecycle-v0:0.2.1+ca58154a7d"))
+  
+  modImplementation("net.fabricmc:fabric-language-kotlin:1.5.0+kotlin.1.4.31")
+}
+```
+There is [an open issue](https://github.com/FabricMC/fabric-loom/issues/365) on Loom's tracker, but until they fix that there's nothing I can do.
 Wonderful! Onward to your first serializable inventory!
